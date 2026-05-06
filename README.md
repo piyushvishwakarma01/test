@@ -1,4 +1,4 @@
-# Inf Project Monorepo
+# Inflio Project Monorepo
 
 Folders:
 - backend/ (Node API)
