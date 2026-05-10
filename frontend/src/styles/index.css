@@ -1,0 +1,208 @@
+/* ===== Google Fonts ===== */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* ===== Design Tokens from Figma ===== */
+@theme {
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --color-purple: #BE4AFF;
+  --color-purple-dark: #7158E2;
+  --color-purple-light: #CD84F1;
+  --color-purple-border: #C8BDF7;
+  --color-purple-icon-bg: #8B2CF5;
+  --color-purple-footer: #9D52FF;
+  --color-dark: #0F0C14;
+  --color-dark-border: #262626;
+  --color-text-primary: #000000;
+  --color-text-secondary: #1A1A1A;
+  --color-text-muted: #776084;
+  --color-text-light: #8F85B1;
+  --color-text-gray: #A3A3A3;
+  --color-text-footer: #FAFAFA;
+  --color-bg-tag: #F0F0F0;
+  --color-bg-stat: #F9F4FE;
+
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* ===== Base Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Gradient Text ===== */
+.text-gradient-purple {
+  background: linear-gradient(-29deg, #7158E2 0%, #CD84F1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== Button Gradient ===== */
+.btn-gradient {
+  background: linear-gradient(-29deg, #7158E2 0%, #CD84F1 100%);
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 8px 24px 0px rgba(113, 88, 226, 0.4);
+}
+
+/* ===== Outline Button Glow ===== */
+.btn-outline-glow {
+  box-shadow: 0px 0px 12px 0px rgba(190, 74, 255, 0.5);
+  transition: all 0.3s ease;
+}
+.btn-outline-glow:hover {
+  box-shadow: 0px 0px 24px 0px rgba(190, 74, 255, 0.7);
+  transform: translateY(-2px);
+}
+
+/* ===== Creator Card ===== */
+.creator-card {
+  box-shadow: 0px 31px 62px -15px rgba(0, 0, 0, 0.25);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.creator-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0px 40px 80px -15px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Feature Card ===== */
+.feature-card {
+  transition: all 0.3s ease;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: #BE4AFF;
+  box-shadow: 0px 12px 40px rgba(190, 74, 255, 0.15);
+}
+
+/* ===== Niche Tag ===== */
+.niche-tag {
+  transition: all 0.2s ease;
+}
+.niche-tag:hover {
+  border-color: #BE4AFF !important;
+  color: #BE4AFF !important;
+  transform: translateY(-2px);
+}
+
+/* ===== Glassmorphism Overlay ===== */
+.glass-overlay {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+/* ===== Platform Card ===== */
+.platform-card {
+  transition: all 0.3s ease;
+}
+.platform-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Background Blur Ellipses ===== */
+.bg-blur-purple {
+  background: rgba(190, 74, 255, 0.1);
+  filter: blur(124px);
+  pointer-events: none;
+}
+
+/* ===== Animated Underline for links ===== */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #BE4AFF;
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+.nav-link:hover {
+  color: #BE4AFF;
+}
+
+/* ===== Footer Link Hover ===== */
+.footer-link {
+  transition: color 0.2s ease;
+}
+.footer-link:hover {
+  color: #FAFAFA;
+}
+
+/* ===== Section Spacing (matches Figma 7477px total height) ===== */
+.section-spacing {
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+/* ===== Scrollbar Styling ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8BDF7;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #BE4AFF;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
